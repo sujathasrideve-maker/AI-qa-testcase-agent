@@ -1,0 +1,553 @@
+{
+  "storyId": "US-PROFILE-001",
+  "storyTitle": "Update User Profile",
+  "testCases": [
+    {
+      "id": "TC-PROFILE-001",
+      "title": "Verify authenticated user can view current profile details",
+      "type": "positive",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC01"
+      ],
+      "preconditions": [
+        "User account for the email in TD001 exists and is active",
+        "User is logged in",
+        "Profile has Full Name and Phone Number stored"
+      ],
+      "testData": [
+        "TD001"
+      ],
+      "steps": [
+        "Navigate to the Profile page",
+        "Observe the displayed profile fields",
+        "Compare the displayed values with the stored account data"
+      ],
+      "expectedResults": [
+        "Full Name, Email Address and Phone Number are displayed",
+        "Displayed values match the stored profile data",
+        "Email Address matches the email in TD001"
+      ],
+      "clarificationRequired": false,
+      "clarificationNotes": []
+    },
+    {
+      "id": "TC-PROFILE-002",
+      "title": "Verify Full Name and Phone Number are editable and Email Address is not listed as editable",
+      "type": "positive",
+      "priority": "medium",
+      "acceptanceCriteriaIds": [
+        "AC01",
+        "AC02"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile page is open"
+      ],
+      "testData": [
+        "TD001"
+      ],
+      "steps": [
+        "Click into the Full Name field and attempt to change the value",
+        "Click into the Phone Number field and attempt to change the value",
+        "Click into the Email Address field and attempt to change the value"
+      ],
+      "expectedResults": [
+        "Full Name field accepts input",
+        "Phone Number field accepts input",
+        "Email Address behaviour is recorded as observed (editable or read-only) and confirmed against BA/PO clarification"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "The story states only Full Name and Phone Number can be updated; Email Address editability is not explicitly defined"
+      ]
+    },
+    {
+      "id": "TC-PROFILE-003",
+      "title": "Verify profile is updated and success message shown after valid change and Save",
+      "type": "positive",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC02"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile page is open"
+      ],
+      "testData": [
+        "TD001"
+      ],
+      "steps": [
+        "Change Full Name to a valid non-empty value",
+        "Change Phone Number to a valid numeric value",
+        "Click the Save button",
+        "Observe the page for a message",
+        "Refresh the Profile page and review the fields"
+      ],
+      "expectedResults": [
+        "A success message is displayed after saving",
+        "After refresh, Full Name and Phone Number show the newly saved values",
+        "Email Address is unchanged"
+      ],
+      "clarificationRequired": false,
+      "clarificationNotes": []
+    },
+    {
+      "id": "TC-PROFILE-004",
+      "title": "Verify changes are not persisted when user does not click Save",
+      "type": "negative",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC02"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile page is open"
+      ],
+      "testData": [
+        "TD001"
+      ],
+      "steps": [
+        "Change Full Name and Phone Number to valid values",
+        "Navigate away from the Profile page without clicking Save",
+        "Return to the Profile page"
+      ],
+      "expectedResults": [
+        "Previously stored Full Name and Phone Number are displayed",
+        "No success message was displayed at any point"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Behaviour when navigating away with unsaved changes (e.g. warning prompt) is not defined"
+      ]
+    },
+    {
+      "id": "TC-PROFILE-005",
+      "title": "Verify updating only Full Name keeps Phone Number unchanged",
+      "type": "positive",
+      "priority": "medium",
+      "acceptanceCriteriaIds": [
+        "AC02"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile has an existing valid Phone Number"
+      ],
+      "testData": [
+        "TD001"
+      ],
+      "steps": [
+        "Change only the Full Name to a valid value",
+        "Click Save",
+        "Refresh the Profile page"
+      ],
+      "expectedResults": [
+        "Success message is displayed",
+        "Full Name shows the new value",
+        "Phone Number retains its original value"
+      ],
+      "clarificationRequired": false,
+      "clarificationNotes": []
+    },
+    {
+      "id": "TC-PROFILE-006",
+      "title": "Verify mandatory validation when Full Name is empty",
+      "type": "negative",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC03"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile page is open"
+      ],
+      "testData": [
+        "TD002"
+      ],
+      "steps": [
+        "Clear the Full Name field",
+        "Leave Phone Number with its valid value",
+        "Click Save"
+      ],
+      "expectedResults": [
+        "Profile is not saved",
+        "A validation message indicating Full Name is required is displayed",
+        "No success message is displayed",
+        "Previously stored Full Name remains after page refresh"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Exact validation message text is not specified; supplied expected result 'Full Name mandatory validation' is consistent with AC03 but wording is unconfirmed"
+      ]
+    },
+    {
+      "id": "TC-PROFILE-007",
+      "title": "Verify Full Name consisting only of spaces is rejected",
+      "type": "negative",
+      "priority": "medium",
+      "acceptanceCriteriaIds": [
+        "AC03"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile page is open"
+      ],
+      "testData": [
+        "TD002"
+      ],
+      "steps": [
+        "Replace the Full Name with only space characters",
+        "Click Save"
+      ],
+      "expectedResults": [
+        "Behaviour is recorded and confirmed against BA/PO clarification (expected: Full Name mandatory validation shown and profile not saved)"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Whether whitespace-only input counts as empty is not defined"
+      ]
+    },
+    {
+      "id": "TC-PROFILE-008",
+      "title": "Verify validation error when Phone Number contains letters",
+      "type": "negative",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC03"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile page is open"
+      ],
+      "testData": [
+        "TD003"
+      ],
+      "steps": [
+        "Enter a valid Full Name",
+        "Enter a Phone Number containing letters (e.g. alphabetic characters mixed with digits)",
+        "Click Save"
+      ],
+      "expectedResults": [
+        "Profile is not saved",
+        "A phone number validation message is displayed",
+        "No success message is displayed",
+        "Stored Phone Number is unchanged after page refresh"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Exact validation message text is not specified"
+      ]
+    },
+    {
+      "id": "TC-PROFILE-009",
+      "title": "Verify validation error when Phone Number contains special characters",
+      "type": "negative",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC03"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile page is open"
+      ],
+      "testData": [
+        "TD004"
+      ],
+      "steps": [
+        "Enter a valid Full Name",
+        "Enter a Phone Number containing special characters (e.g. @, #, %)",
+        "Click Save"
+      ],
+      "expectedResults": [
+        "Profile is not saved",
+        "A phone number validation message is displayed",
+        "No success message is displayed",
+        "Stored Phone Number is unchanged after page refresh"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Characters such as +, -, spaces and parentheses are common in phone numbers; whether they are 'valid numeric characters' is not defined, so the set of special characters expected to be rejected is unconfirmed"
+      ]
+    },
+    {
+      "id": "TC-PROFILE-010",
+      "title": "Verify multiple validation errors when Full Name is empty and Phone Number is invalid",
+      "type": "negative",
+      "priority": "medium",
+      "acceptanceCriteriaIds": [
+        "AC03"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile page is open"
+      ],
+      "testData": [
+        "TD002",
+        "TD003"
+      ],
+      "steps": [
+        "Clear the Full Name field",
+        "Enter a Phone Number containing letters",
+        "Click Save"
+      ],
+      "expectedResults": [
+        "Profile is not saved",
+        "Validation messages are displayed for Full Name and for Phone Number",
+        "No success message is displayed"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Whether both errors are shown simultaneously or one at a time is not defined"
+      ]
+    },
+    {
+      "id": "TC-PROFILE-011",
+      "title": "Verify Full Name with a single character (minimum length boundary)",
+      "type": "boundary",
+      "priority": "medium",
+      "acceptanceCriteriaIds": [
+        "AC02",
+        "AC03"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile page is open"
+      ],
+      "testData": [
+        "TD001"
+      ],
+      "steps": [
+        "Enter a Full Name of exactly 1 character",
+        "Keep a valid Phone Number",
+        "Click Save"
+      ],
+      "expectedResults": [
+        "Behaviour is recorded and confirmed against BA/PO clarification (AC03 requires only that Full Name is non-empty)"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Minimum Full Name length is not defined"
+      ]
+    },
+    {
+      "id": "TC-PROFILE-012",
+      "title": "Verify Full Name and Phone Number at maximum length boundary",
+      "type": "boundary",
+      "priority": "medium",
+      "acceptanceCriteriaIds": [
+        "AC02",
+        "AC03"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile page is open",
+        "Maximum lengths for Full Name and Phone Number are confirmed"
+      ],
+      "testData": [
+        "TD001"
+      ],
+      "steps": [
+        "Enter a Full Name at the confirmed maximum length",
+        "Enter a numeric Phone Number at the confirmed maximum length",
+        "Click Save",
+        "Repeat with each value one character over the maximum"
+      ],
+      "expectedResults": [
+        "Values at the maximum are saved and a success message is displayed",
+        "Values over the maximum are handled per confirmed rules"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Maximum length of Full Name and Phone Number, and the minimum Phone Number length, are not defined"
+      ]
+    },
+    {
+      "id": "TC-PROFILE-013",
+      "title": "Verify behaviour when Phone Number is cleared",
+      "type": "boundary",
+      "priority": "medium",
+      "acceptanceCriteriaIds": [
+        "AC02",
+        "AC03"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile has an existing Phone Number"
+      ],
+      "testData": [
+        "TD001"
+      ],
+      "steps": [
+        "Enter a valid Full Name",
+        "Clear the Phone Number field",
+        "Click Save"
+      ],
+      "expectedResults": [
+        "Behaviour is recorded and confirmed against BA/PO clarification (AC03 does not state Phone Number is mandatory)"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Whether Phone Number is optional is not defined"
+      ]
+    },
+    {
+      "id": "TC-PROFILE-014",
+      "title": "Verify Full Name accepting special/accented characters",
+      "type": "boundary",
+      "priority": "low",
+      "acceptanceCriteriaIds": [
+        "AC02",
+        "AC03"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile page is open"
+      ],
+      "testData": [
+        "TD001"
+      ],
+      "steps": [
+        "Enter a Full Name containing an apostrophe, hyphen and accented letter",
+        "Click Save",
+        "Refresh the Profile page"
+      ],
+      "expectedResults": [
+        "Behaviour is recorded and confirmed against BA/PO clarification; if accepted, the value is saved and displayed exactly as entered"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Allowed character set for Full Name is not defined"
+      ]
+    },
+    {
+      "id": "TC-PROFILE-015",
+      "title": "Verify profile page is inaccessible to unauthenticated users",
+      "type": "security",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC01",
+        "AC02"
+      ],
+      "preconditions": [
+        "No active session (user logged out or session cleared)"
+      ],
+      "testData": [],
+      "steps": [
+        "Directly request the Profile page URL without logging in",
+        "Attempt to submit a profile update request without a valid session"
+      ],
+      "expectedResults": [
+        "Profile details are not displayed",
+        "Update request is rejected and no data is changed",
+        "User is redirected to login or receives an unauthorised response"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Expected unauthenticated behaviour (redirect vs error) is not specified; no test data supplied, none needed as no login is performed"
+      ]
+    },
+    {
+      "id": "TC-PROFILE-016",
+      "title": "Verify script injection in Full Name is not executed",
+      "type": "security",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC02",
+        "AC03"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "Profile page is open"
+      ],
+      "testData": [
+        "TD001"
+      ],
+      "steps": [
+        "Enter an XSS payload such as <script>alert(1)</script> in Full Name",
+        "Click Save",
+        "Reload the Profile page and any page displaying the Full Name"
+      ],
+      "expectedResults": [
+        "No script executes and no alert dialog appears on any page",
+        "Value is either rejected with a validation message or stored and displayed as inert, encoded text"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Whether such input should be rejected or sanitised is not defined"
+      ]
+    },
+    {
+      "id": "TC-PROFILE-017",
+      "title": "Verify server-side validation rejects invalid Phone Number bypassing client-side checks",
+      "type": "security",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC03"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "An HTTP interception tool is available"
+      ],
+      "testData": [
+        "TD003",
+        "TD004"
+      ],
+      "steps": [
+        "Open the Profile page and intercept the Save request",
+        "Modify the Phone Number to the invalid value types from TD003 and TD004",
+        "Forward the request",
+        "Repeat with an empty Full Name from TD002"
+      ],
+      "expectedResults": [
+        "Server rejects each request with an error response",
+        "Profile data is unchanged after page refresh"
+      ],
+      "clarificationRequired": false,
+      "clarificationNotes": []
+    },
+    {
+      "id": "TC-PROFILE-018",
+      "title": "Verify a user cannot update another user's profile by tampering with identifiers",
+      "type": "security",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC02"
+      ],
+      "preconditions": [
+        "User is logged in with the account from TD001",
+        "A second user account exists (test data not supplied)",
+        "An HTTP interception tool is available"
+      ],
+      "testData": [
+        "TD001"
+      ],
+      "steps": [
+        "Intercept the Save request from the Profile page",
+        "Replace the user identifier in the request with the second user's identifier",
+        "Forward the request"
+      ],
+      "expectedResults": [
+        "Request is rejected with a forbidden or unauthorised response",
+        "Second user's profile data is unchanged"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Second user test data is missing and must be supplied; no alternative email was invented"
+      ]
+    }
+  ],
+  "clarificationItems": [
+    "Is Email Address read-only on the Profile page, or can it be edited?",
+    "What is the exact wording of the success message and of each validation message?",
+    "Which characters are valid in Phone Number (e.g. +, -, spaces, parentheses), and what are the minimum and maximum lengths?",
+    "Is Phone Number mandatory or optional, and can it be cleared?",
+    "What are the minimum and maximum lengths and the allowed character set for Full Name?",
+    "Is a whitespace-only Full Name treated as empty?",
+    "Should the user be warned when navigating away with unsaved changes?",
+    "Should multiple validation errors be displayed simultaneously?",
+    "How should unauthenticated access to the Profile page be handled (redirect or error)?",
+    "Should script or HTML content in Full Name be rejected or sanitised?",
+    "Can test data for a second user account be supplied for cross-user access testing?",
+    "Supplied test data TD001-TD004 contains only an email and a placeholder password and no Full Name or Phone Number values; can concrete input values for these fields be provided?"
+  ]
+}

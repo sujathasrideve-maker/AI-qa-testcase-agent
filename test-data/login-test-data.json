@@ -1,0 +1,38 @@
+
+{
+  "scenario": "User Login",
+  "testData": [
+    {
+      "dataId": "TD001",
+      "description": "Valid registered user",
+      "email": "valid.user@example.test",
+      "password": "ValidPassword123!",
+      "expectedResult": "Login successful",
+      "category": "positive"
+    },
+    {
+      "dataId": "TD002",
+      "description": "Incorrect password",
+      "email": "valid.user@example.test",
+      "password": "WrongPassword123!",
+      "expectedResult": "Login rejected",
+      "category": "negative"
+    },
+    {
+      "dataId": "TD003",
+      "description": "Invalid email format",
+      "email": "invalid-email",
+      "password": "ValidPassword123!",
+      "expectedResult": "Email validation error",
+      "category": "negative"
+    },
+    {
+      "dataId": "TD004",
+      "description": "Empty credentials",
+      "email": "",
+      "password": "",
+      "expectedResult": "Mandatory field validation",
+      "category": "negative"
+    }
+  ]
+}

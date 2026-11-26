@@ -1,0 +1,230 @@
+{
+  "storyId": "LOGIN-101",
+  "storyTitle": "User Login Functionality",
+  "testCases": [
+    {
+      "id": "TC-LOGIN-001",
+      "title": "Verify login with valid registered email and password",
+      "type": "positive",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC1",
+        "AC6"
+      ],
+      "preconditions": [
+        "Registered active user exists with credentials from TD001",
+        "User is logged out and not locked",
+        "Login page is accessible"
+      ],
+      "testData": [
+        "TD001"
+      ],
+      "steps": [
+        "Navigate to the login page",
+        "Enter the email from TD001 in the email field",
+        "Enter the password from TD001 in the password field",
+        "Click the Login button"
+      ],
+      "expectedResults": [
+        "User is authenticated successfully",
+        "User is redirected to the dashboard",
+        "Dashboard page loads and shows the authenticated user's session"
+      ],
+      "clarificationRequired": false,
+      "clarificationNotes": []
+    },
+    {
+      "id": "TC-LOGIN-002",
+      "title": "Verify login is rejected when the password is incorrect",
+      "type": "negative",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC3"
+      ],
+      "preconditions": [
+        "Registered active user exists with the email from TD002",
+        "User has no prior failed login attempts",
+        "Login page is accessible"
+      ],
+      "testData": [
+        "TD002"
+      ],
+      "steps": [
+        "Navigate to the login page",
+        "Enter the email from TD002",
+        "Enter the password from TD002",
+        "Click the Login button"
+      ],
+      "expectedResults": [
+        "Login is not successful",
+        "An error message is displayed indicating the login failed",
+        "User remains on the login page and is not redirected to the dashboard"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Exact error message wording is not specified; AC3 only says 'appropriate error message'"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-004",
+      "title": "Verify mandatory field validation when both fields are empty",
+      "type": "negative",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC4"
+      ],
+      "preconditions": [
+        "Login page is accessible"
+      ],
+      "testData": [
+        "TD004"
+      ],
+      "steps": [
+        "Navigate to the login page",
+        "Leave the email field empty (TD004)",
+        "Leave the password field empty (TD004)",
+        "Click the Login button"
+      ],
+      "expectedResults": [
+        "Mandatory field validation is shown for the email field",
+        "Mandatory field validation is shown for the password field",
+        "Login is not performed and the user remains on the login page"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Required-field message wording is not specified"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-005",
+      "title": "Verify mandatory validation when only the email is empty",
+      "type": "negative",
+      "priority": "medium",
+      "acceptanceCriteriaIds": [
+        "AC4"
+      ],
+      "preconditions": [
+        "Login page is accessible"
+      ],
+      "testData": [
+        "TD004",
+        "TD001"
+      ],
+      "steps": [
+        "Navigate to the login page",
+        "Leave the email field empty (email from TD004)",
+        "Enter the password from TD001",
+        "Click the Login button"
+      ],
+      "expectedResults": [
+        "Mandatory field validation is shown for the email field only",
+        "Login is not performed and the user remains on the login page"
+      ],
+      "clarificationRequired": false,
+      "clarificationNotes": []
+    },
+    {
+      "id": "TC-LOGIN-006",
+      "title": "Verify mandatory validation when only the password is empty",
+      "type": "negative",
+      "priority": "medium",
+      "acceptanceCriteriaIds": [
+        "AC4"
+      ],
+      "preconditions": [
+        "Login page is accessible"
+      ],
+      "testData": [
+        "TD001",
+        "TD004"
+      ],
+      "steps": [
+        "Navigate to the login page",
+        "Enter the email from TD001",
+        "Leave the password field empty (password from TD004)",
+        "Click the Login button"
+      ],
+      "expectedResults": [
+        "Mandatory field validation is shown for the password field only",
+        "Login is not performed and the user remains on the login page"
+      ],
+      "clarificationRequired": false,
+      "clarificationNotes": []
+    },
+    {
+      "id": "TC-LOGIN-012",
+      "title": "Verify the user is redirected to the dashboard only after successful login",
+      "type": "security",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC6"
+      ],
+      "preconditions": [
+        "User is not logged in (no active session)"
+      ],
+      "testData": [],
+      "steps": [
+        "Open a new browser session",
+        "Directly enter the dashboard URL in the address bar",
+        "Observe the system response"
+      ],
+      "expectedResults": [
+        "Unauthenticated access to the dashboard is denied",
+        "User is redirected to the login page or shown an access-denied response",
+        "No dashboard data is displayed"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Behavior for unauthenticated dashboard access is not stated in the story; dashboard URL is not supplied"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-013",
+      "title": "Verify the user can log out successfully",
+      "type": "positive",
+      "priority": "high",
+      "acceptanceCriteriaIds": [
+        "AC8"
+      ],
+      "preconditions": [
+        "User is logged in using TD001 and is on the dashboard"
+      ],
+      "testData": [
+        "TD001"
+      ],
+      "steps": [
+        "Click the Logout option",
+        "Observe the page displayed after logout"
+      ],
+      "expectedResults": [
+        "User session is terminated",
+        "User is no longer shown as authenticated",
+        "User lands on a logged-out page"
+      ],
+      "clarificationRequired": true,
+      "clarificationNotes": [
+        "Post-logout destination page is not specified"
+      ]
+    }
+  ],
+  "clarificationItems": [
+    "What is the exact error message text for an incorrect password (AC3) and for an invalid email format (AC2)?",
+    "Is TD002 expected to produce a generic 'Login rejected' message, and should it avoid revealing whether the email or password was wrong?",
+    "What is the duration of the temporary account lock in AC7, and does it unlock automatically or require admin/user action?",
+    "Is the lock triggered on the third failed attempt itself, or does the lock take effect starting with the fourth attempt?",
+    "Does the failed-attempt counter reset after a successful login, and does it reset after the lock expires?",
+    "How should the system respond to correct credentials during the lock period, and what message should be shown?",
+    "Should the lock message differ from the incorrect-password message, and is it acceptable to reveal that the account is locked?",
+    "What is the expected validation behavior timing (on field blur or on form submit) and what are the exact required-field messages for AC4?",
+    "What is the exact email format validation rule for AC2 (e.g. must include domain and TLD)?",
+    "Are there password length or complexity constraints on the login form that would require boundary tests (min/max length)?",
+    "Is there a maximum length for the email and password fields?",
+    "Should email comparison be case-insensitive and should leading or trailing whitespace be trimmed?",
+    "What is the dashboard URL, and what should happen when an unauthenticated user requests it directly?",
+    "Where should the user land after logout (AC8), and should the session be invalidated server-side?",
+    "Is there a session timeout or inactivity logout requirement?",
+    "Please supply test data for: a well-formed but unregistered email, a locked-out account (separate from TD001/TD002 since they share one email), email-only-invalid and password-only-empty combinations, and boundary-length values.",
+    "TD003 pairs an invalid email with a valid password and TD004 uses empty values: should the expected result for TD003 be a client-side validation message only, with no authentication attempt and no effect on the lockout counter?",
+    "Do validation failures (invalid email format or empty fields) count toward the three consecutive unsuccessful attempts in AC7?"
+  ]
+}

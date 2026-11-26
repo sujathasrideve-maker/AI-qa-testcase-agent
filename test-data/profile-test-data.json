@@ -1,0 +1,42 @@
+
+{
+  "scenario": "Update User Profile",
+  "testData": [
+    {
+      "dataId": "TD001",
+      "description": "Valid profile update",
+      "email": "john.smith@example.test",
+      "password": "NotApplicable",
+      "phoneNumber": "358401234567",
+      "expectedResult": "Profile updated successfully",
+      "category": "positive"
+    },
+    {
+      "dataId": "TD002",
+      "description": "Empty full name",
+      "email": "john.smith@example.test",
+      "password": "NotApplicable",
+      "phoneNumber": "358401234567",
+      "expectedResult": "Full Name mandatory validation",
+      "category": "negative"
+    },
+    {
+      "dataId": "TD003",
+      "description": "Phone number containing letters",
+      "email": "john.smith@example.test",
+      "password": "NotApplicable",
+      "phoneNumber": "899898RTETRT",
+      "expectedResult": "Phone number validation error",
+      "category": "negative"
+    },
+    {
+      "dataId": "TD004",
+      "description": "Phone number containing special characters",
+      "email": "john.smith@example.test",
+      "password": "NotApplicable",
+      "phoneNumber": "35840@123#",
+      "expectedResult": "Phone number validation error",
+      "category": "negative"
+    }
+  ]
+}

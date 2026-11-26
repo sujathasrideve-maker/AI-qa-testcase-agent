@@ -1,0 +1,23 @@
+Story ID: US-PROFILE-001
+
+Title: Update User Profile
+
+User Story:
+As an authenticated user,
+I want to update my profile information,
+so that my personal details remain up to date.
+
+Acceptance Criteria:
+
+AC01 – View Profile
+The authenticated user can view their current profile details, including Full Name, Email Address and Phone Number.
+
+AC02 – Update Profile
+The user can update their Full Name and Phone Number.
+The user must save the changes using the Save button.
+A success message must be displayed after successfully saving the changes.
+
+AC03 – Input Validation
+Full Name is mandatory.
+Phone Number must contain only valid numeric characters.
+Invalid input must display an appropriate validation message.
